@@ -113,7 +113,7 @@ export function CartDrawer({ onRequireAuth, onOrderSuccess }: CartDrawerProps) {
           description: `Order #${placed.orderId}`,
           order_id: payInfo.raz_order_id,
           prefill: { name: customerName, email: session.email },
-          theme: { color: '#2874f0' },
+          theme: { color: '#3976df' },
           handler: () => {
             pushToast({
               type: 'success',
@@ -163,21 +163,21 @@ export function CartDrawer({ onRequireAuth, onOrderSuccess }: CartDrawerProps) {
         onClick={(e) => e.stopPropagation()}
         className="flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-slate-100 bg-[#2874f0] px-6 py-4 text-white">
+        <div className="flex items-center justify-between border-b border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-4 text-slate-900">
           <div className="flex items-center gap-2.5">
-            <ShoppingCart className="h-5 w-5 text-[#ffe500]" />
+            <ShoppingCart className="h-5 w-5 text-[#3976df]" />
             <h2 className="font-display text-lg font-extrabold">Shopping Cart</h2>
           </div>
           <button
             type="button"
             onClick={() => setIsCartOpen(false)}
-            className="rounded-lg p-1.5 text-white/80 hover:bg-white/15 hover:text-white"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-white/80 hover:text-slate-900"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex-1 space-y-3.5 overflow-y-auto bg-[#f3f6fb] p-5">
+        <div className="flex-1 space-y-3.5 overflow-y-auto bg-[#f2f7ff] p-5">
           {cart.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-sm">
@@ -215,7 +215,7 @@ export function CartDrawer({ onRequireAuth, onOrderSuccess }: CartDrawerProps) {
                         />
                         <span>{item.color}</span>
                         <span>·</span>
-                        <span className="font-mono font-semibold text-[#2874f0]">
+                        <span className="font-mono font-semibold text-[#3976df]">
                           Size {item.size}
                         </span>
                       </div>
@@ -278,7 +278,7 @@ export function CartDrawer({ onRequireAuth, onOrderSuccess }: CartDrawerProps) {
                 value={recipientName}
                 onChange={(e) => setRecipientName(e.target.value)}
                 placeholder="Enter recipient full name"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-[#2874f0]"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-[#3976df]"
               />
             </div>
 
@@ -291,7 +291,7 @@ export function CartDrawer({ onRequireAuth, onOrderSuccess }: CartDrawerProps) {
               )}
               <div className="flex justify-between text-base font-extrabold text-slate-900">
                 <span>Total Payable</span>
-                <span className="font-mono text-xl text-[#2874f0]">{formatINR(cartTotal)}</span>
+                <span className="font-mono text-xl text-[#3976df]">{formatINR(cartTotal)}</span>
               </div>
             </div>
 
@@ -299,7 +299,7 @@ export function CartDrawer({ onRequireAuth, onOrderSuccess }: CartDrawerProps) {
               type="button"
               disabled={submitting}
               onClick={() => void handleCheckout()}
-              className="shimmer-btn relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#fb641b] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#f45106] disabled:opacity-60"
+              className="shimmer-btn relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#3976df] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#2865c8] disabled:opacity-60"
             >
               {submitting ? (
                 <>

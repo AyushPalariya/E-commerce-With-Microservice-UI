@@ -39,7 +39,7 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
     <TiltCard3D intensity={7} className="h-full">
       <article
         onClick={() => onInspect(product, activeColor?.color || '')}
-        className="card-3d-light group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:border-[#2874f0]/40"
+        className="card-3d-light group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:border-[#7da8ed]/70"
       >
         {/* Top Image / 3D Artwork Stage */}
         <div className="relative h-32 w-full overflow-hidden border-b border-slate-100 bg-slate-50">
@@ -86,7 +86,7 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
 
           {/* Hover 3D Inspect Pill */}
           <div className="absolute right-2 bottom-2 translate-y-1 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#2874f0] px-2 py-0.5 text-[10px] font-bold text-white shadow">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#3976df] px-2 py-0.5 text-[10px] font-bold text-white shadow">
               <Eye className="h-3 w-3" />
               3D
             </span>
@@ -97,11 +97,11 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
         <div className="flex flex-1 flex-col justify-between p-2.5">
           <div>
             <div className="flex items-center justify-between gap-1">
-              <span className="truncate font-mono text-[9px] font-bold uppercase tracking-wider text-[#2874f0]">
+              <span className="truncate font-mono text-[9px] font-bold uppercase tracking-wider text-[#3976df]">
                 {product.category}
               </span>
             </div>
-            <h3 className="font-display mt-0.5 line-clamp-1 text-xs font-bold text-slate-900 group-hover:text-[#2874f0]">
+            <h3 className="font-display mt-0.5 line-clamp-1 text-xs font-bold text-slate-900 group-hover:text-[#3976df]">
               {product.name}
             </h3>
             <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-500">{product.description}</p>
@@ -125,7 +125,7 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
                       title={col.color}
                       className={`h-3.5 w-3.5 rounded-full border transition-transform ${
                         active
-                          ? 'scale-115 border-[#2874f0] ring-2 ring-[#2874f0]/30'
+                          ? 'scale-115 border-[#3976df] ring-2 ring-[#3976df]/30'
                           : 'border-slate-300 hover:scale-110'
                       }`}
                       style={{ backgroundColor: hex }}
@@ -155,7 +155,7 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
                 type="button"
                 onClick={handleQuickAdd}
                 disabled={!activeSize}
-                className="flex shrink-0 items-center gap-0.5 rounded-lg bg-[#2874f0]/10 px-2 py-1.5 text-[11px] font-bold text-[#2874f0] transition hover:bg-[#2874f0] hover:text-white disabled:opacity-40"
+                className="flex shrink-0 items-center gap-0.5 rounded-lg bg-blue-50 px-2 py-1.5 text-[11px] font-bold text-[#315ea8] transition hover:bg-[#3976df] hover:text-white disabled:opacity-40"
               >
                 <Plus className="h-3 w-3" />
                 Add

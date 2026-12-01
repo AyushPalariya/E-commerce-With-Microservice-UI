@@ -5,7 +5,7 @@ interface Hero3DCanvasProps {
   accentColor?: string
 }
 
-export function Hero3DCanvas({ accentColor = '#2874f0' }: Hero3DCanvasProps) {
+export function Hero3DCanvas({ accentColor = '#3976df' }: Hero3DCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const ringMatRef = useRef<THREE.MeshStandardMaterial | null>(null)
 

@@ -36,8 +36,8 @@ const HERO_SLIDES = [
       'Shop standout jackets, sneakers, and accessories with up to 30% off.',
     cta: 'Shop 30% Off',
     action: 'discount30' as const,
-    gradient: 'from-[#1e40af] via-[#2874f0] to-[#38bdf8]',
-    accentHex: '#ffe500',
+    gradient: 'from-[#dceaff] via-[#e6ecff] to-[#e6e9ff]',
+    accentHex: '#7c8df5',
   },
   {
     id: 'new',
@@ -47,8 +47,8 @@ const HERO_SLIDES = [
       'Just landed in the catalog — inspect every colorway in interactive 3D before adding to your bag.',
     cta: 'Explore New Drops',
     action: 'new' as const,
-    gradient: 'from-[#047857] via-[#00b894] to-[#2dd4bf]',
-    accentHex: '#ffe500',
+    gradient: 'from-[#d9efff] via-[#e2f2ff] to-[#dceaff]',
+    accentHex: '#69a8ef',
   },
   {
     id: 'trending',
@@ -58,8 +58,8 @@ const HERO_SLIDES = [
       'Discover popular styles chosen by shoppers across every category.',
     cta: 'View Trending',
     action: 'trending' as const,
-    gradient: 'from-[#e11d48] via-[#ff4d6d] to-[#fb923c]',
-    accentHex: '#ffffff',
+    gradient: 'from-[#e3e7ff] via-[#e9e9ff] to-[#e8edff]',
+    accentHex: '#9b8cf4',
   },
   {
     id: 'kids',
@@ -69,8 +69,8 @@ const HERO_SLIDES = [
       'Vibrant, ultra-light sneakers, quilted bombers, and soft cardigans crafted for Boys and Girls.',
     cta: 'Shop Boys & Girls',
     action: 'BOYS' as const,
-    gradient: 'from-[#0284c7] via-[#0ea5e9] to-[#f59e0b]',
-    accentHex: '#ffe500',
+    gradient: 'from-[#d9edff] via-[#e4f0ff] to-[#e5e9ff]',
+    accentHex: '#77a9ef',
   },
   {
     id: 'unisex',
@@ -80,8 +80,8 @@ const HERO_SLIDES = [
       'Explore versatile styles, save your favourites, and find your next signature look.',
     cta: 'Shop On Sale',
     action: 'sale' as const,
-    gradient: 'from-[#4f46e5] via-[#6c5ce7] to-[#ec4899]',
-    accentHex: '#2ee6d6',
+    gradient: 'from-[#dfe8ff] via-[#e5e9ff] to-[#f0e9ff]',
+    accentHex: '#9888ed',
   },
 ]
 
@@ -116,12 +116,14 @@ function HeroBannerCarousel({
     <section
       onMouseEnter={() => setHeroPaused(true)}
       onMouseLeave={() => setHeroPaused(false)}
-      className={`relative overflow-hidden rounded-3xl bg-gradient-to-r ${activeSlide.gradient} text-white shadow-[0_24px_50px_-15px_rgba(30,64,175,0.45)] transition-all duration-700`}
+      className={`relative overflow-hidden rounded-3xl border border-white/80 bg-gradient-to-r ${activeSlide.gradient} text-slate-900 shadow-[0_24px_50px_-18px_rgba(70,110,180,0.25)] transition-all duration-700`}
     >
+      <div className="pointer-events-none absolute -top-20 right-[28%] h-56 w-56 rounded-full border-[28px] border-white/25" />
+      <div className="pointer-events-none absolute -right-10 -bottom-28 h-72 w-72 rounded-full bg-white/25 blur-2xl" />
       <div className="grid grid-cols-1 items-center gap-4 px-6 py-7 sm:px-10 lg:grid-cols-12 lg:py-8">
         <div className="z-10 space-y-4 lg:col-span-7">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-white backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-[#ffe500]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-blue-800 backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5 text-violet-500" />
             {activeSlide.badge}
           </span>
 
@@ -129,7 +131,7 @@ function HeroBannerCarousel({
             {activeSlide.title}
           </h1>
 
-          <p className="max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+          <p className="max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
             {activeSlide.subtitle}
           </p>
 
@@ -143,7 +145,7 @@ function HeroBannerCarousel({
                   onSelectFilter(activeSlide.action)
                 }
               }}
-              className="shimmer-btn relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-[#ffe500] px-6 py-3 text-sm font-extrabold text-slate-950 shadow-lg transition hover:scale-[1.02]"
+              className="shimmer-btn relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-[#3976df] px-6 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_-8px_rgba(57,118,223,0.65)] transition hover:scale-[1.02]"
             >
               {activeSlide.cta}
               <ArrowRight className="h-4 w-4" />
@@ -153,7 +155,7 @@ function HeroBannerCarousel({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="rounded-xl border border-white/35 bg-white/15 px-5 py-3 text-xs font-bold text-white backdrop-blur-md hover:bg-white/25"
+                className="rounded-xl border border-white/80 bg-white/55 px-5 py-3 text-xs font-bold text-slate-700 backdrop-blur-md hover:bg-white/85"
               >
                 Sign in to continue
               </button>
@@ -170,7 +172,7 @@ function HeroBannerCarousel({
         type="button"
         onClick={() => setSlideIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
         aria-label="Previous Banner"
-        className="absolute top-1/2 left-3 z-20 -translate-y-1/2 rounded-full bg-white/85 p-2 text-slate-800 shadow-lg transition hover:scale-110 hover:bg-white"
+        className="absolute top-1/2 left-3 z-20 -translate-y-1/2 rounded-full border border-white/80 bg-white/85 p-2 text-slate-700 shadow-md transition hover:scale-110 hover:bg-white"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
@@ -178,7 +180,7 @@ function HeroBannerCarousel({
         type="button"
         onClick={() => setSlideIdx((i) => (i + 1) % HERO_SLIDES.length)}
         aria-label="Next Banner"
-        className="absolute top-1/2 right-3 z-20 -translate-y-1/2 rounded-full bg-white/85 p-2 text-slate-800 shadow-lg transition hover:scale-110 hover:bg-white"
+        className="absolute top-1/2 right-3 z-20 -translate-y-1/2 rounded-full border border-white/80 bg-white/85 p-2 text-slate-700 shadow-md transition hover:scale-110 hover:bg-white"
       >
         <ChevronRight className="h-5 w-5" />
       </button>
@@ -191,7 +193,7 @@ function HeroBannerCarousel({
             onClick={() => setSlideIdx(idx)}
             aria-label={`Go to banner ${idx + 1}`}
             className={`h-2 rounded-full transition-all ${
-              idx === slideIdx ? 'w-8 bg-[#ffe500]' : 'w-2 bg-white/55 hover:bg-white'
+              idx === slideIdx ? 'w-8 bg-[#3976df]' : 'w-2 bg-slate-400/50 hover:bg-slate-500'
             }`}
           />
         ))}
@@ -490,7 +492,7 @@ export function StorefrontView({
             <button
               type="button"
               onClick={onViewAll}
-              className="flex items-center gap-1 rounded-xl bg-[#2874f0] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#1e5eff]"
+              className="flex items-center gap-1 rounded-xl bg-[#3976df] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#2865c8]"
             >
               View All
               <ArrowRight className="h-3.5 w-3.5" />
@@ -528,8 +530,8 @@ export function StorefrontView({
                   onClick={() => selectGender(g)}
                   className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition ${
                     gender === g
-                      ? 'bg-gradient-to-r from-[#2874f0] to-[#1e5eff] text-white shadow-md'
-                      : 'bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-[#2874f0]'
+                      ? 'bg-gradient-to-r from-[#3976df] to-[#6688e8] text-white shadow-md'
+                      : 'bg-blue-50 text-slate-700 hover:bg-blue-100 hover:text-[#315ea8]'
                   }`}
                 >
                   {g}
@@ -556,7 +558,7 @@ export function StorefrontView({
                 onClick={() => selectCategory(cat)}
                 className={`truncate rounded-full border px-2.5 py-1.5 text-center text-xs font-semibold transition ${
                   selectedCategory === cat
-                    ? 'border-[#2874f0] bg-blue-50 text-[#2874f0]'
+                    ? 'border-blue-300 bg-blue-50 text-[#315ea8]'
                     : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300'
                 }`}
                 title={cat}
@@ -581,7 +583,7 @@ export function StorefrontView({
           {recentlyViewed.length > 0 && (
             <section className="glass-light rounded-3xl p-4 sm:p-5">
               <div className="mb-4 flex items-center gap-2">
-                <History className="h-5 w-5 text-[#2874f0]" />
+                <History className="h-5 w-5 text-[#3976df]" />
                 <h2 className="font-display text-lg font-extrabold text-slate-900 sm:text-xl">
                   Recently Viewed
                 </h2>
@@ -611,7 +613,7 @@ export function StorefrontView({
                         />
                       </div>
                       <div className="mt-2 w-full min-w-0">
-                        <p className="line-clamp-2 min-h-8 whitespace-normal break-words text-[11px] font-semibold leading-4 text-slate-800 group-hover:text-[#2874f0]">
+                        <p className="line-clamp-2 min-h-8 whitespace-normal break-words text-[11px] font-semibold leading-4 text-slate-800 group-hover:text-[#3976df]">
                           {product.name}
                         </p>
                         <p className="mt-1 text-xs font-extrabold text-slate-900">
@@ -648,7 +650,7 @@ export function StorefrontView({
                 <button
                   type="button"
                   onClick={() => setDemoMode(true)}
-                  className="rounded-xl bg-[#2874f0] px-4 py-2 text-xs font-bold text-white shadow"
+                  className="rounded-xl bg-[#3976df] px-4 py-2 text-xs font-bold text-white shadow"
                 >
                   Browse Sample Products
                 </button>
@@ -670,51 +672,51 @@ export function StorefrontView({
         <button
           type="button"
           onClick={() => jumpToCatalogWithFilter('discount10')}
-          className="group relative flex items-center justify-between overflow-hidden rounded-2xl bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] p-5 text-left text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-xl"
+          className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-sky-200/80 bg-gradient-to-r from-[#d9efff] to-[#dce8ff] p-5 text-left text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
         >
           <div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-100">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-blue-700">
               Everyday Steals
             </span>
             <h3 className="font-display mt-0.5 text-xl font-extrabold">Flat 10%+ Sale</h3>
-            <p className="mt-1 text-xs text-blue-100">Tap to browse 10% & above deals</p>
+            <p className="mt-1 text-xs text-slate-600">Tap to browse 10% & above deals</p>
           </div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm transition-transform group-hover:rotate-12">
-            <Percent className="h-6 w-6 text-[#ffe500]" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/75 backdrop-blur-sm transition-transform group-hover:rotate-12">
+            <Percent className="h-6 w-6 text-[#3976df]" />
           </div>
         </button>
 
         <button
           type="button"
           onClick={() => jumpToCatalogWithFilter('discount30')}
-          className="group relative flex items-center justify-between overflow-hidden rounded-2xl bg-gradient-to-r from-[#ff4d6d] to-[#f97316] p-5 text-left text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-xl"
+          className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-violet-200/80 bg-gradient-to-r from-[#e7e5ff] to-[#f1e8ff] p-5 text-left text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
         >
           <div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-rose-100">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-violet-700">
               Limited Time Offer
             </span>
             <h3 className="font-display mt-0.5 text-xl font-extrabold">Mega 30% Sale</h3>
-            <p className="mt-1 text-xs text-orange-100">Biggest markdowns across styles</p>
+            <p className="mt-1 text-xs text-slate-600">Biggest markdowns across styles</p>
           </div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm transition-transform group-hover:rotate-12">
-            <Zap className="h-6 w-6 text-[#ffe500]" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/75 backdrop-blur-sm transition-transform group-hover:rotate-12">
+            <Zap className="h-6 w-6 text-violet-500" />
           </div>
         </button>
 
         <button
           type="button"
           onClick={() => jumpToCatalogWithFilter('sale')}
-          className="group relative flex items-center justify-between overflow-hidden rounded-2xl bg-gradient-to-r from-[#059669] to-[#10b981] p-5 text-left text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-xl"
+          className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-blue-200/80 bg-gradient-to-r from-[#d8f1ff] to-[#dceaff] p-5 text-left text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
         >
           <div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-100">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-blue-700">
               Curated Clearance
             </span>
             <h3 className="font-display mt-0.5 text-xl font-extrabold">On Sale Picks</h3>
-            <p className="mt-1 text-xs text-emerald-100">Explore discounted products</p>
+            <p className="mt-1 text-xs text-slate-600">Explore discounted products</p>
           </div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm transition-transform group-hover:rotate-12">
-            <Tag className="h-6 w-6 text-[#ffe500]" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/75 backdrop-blur-sm transition-transform group-hover:rotate-12">
+            <Tag className="h-6 w-6 text-[#3976df]" />
           </div>
         </button>
       </section>
@@ -763,7 +765,7 @@ export function StorefrontView({
             <div className="font-mono text-[10px] font-bold text-blue-700">JUNIOR EDIT</div>
             <div className="font-display text-base font-extrabold text-slate-900">Boys Collection</div>
           </div>
-          <span className="rounded-lg bg-[#2874f0] px-2 py-1 font-mono text-[10px] font-bold text-white">
+          <span className="rounded-lg bg-[#3976df] px-2 py-1 font-mono text-[10px] font-bold text-white">
             BOYS
           </span>
         </button>
@@ -808,7 +810,7 @@ export function StorefrontView({
             <button
               type="button"
               onClick={() => setDemoMode(false)}
-              className="shrink-0 rounded-lg bg-[#2874f0] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#1e5eff]"
+              className="shrink-0 rounded-lg bg-[#3976df] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#2865c8]"
             >
               Search full catalog
             </button>
@@ -860,7 +862,7 @@ export function StorefrontView({
                   onClick={() => jumpToCatalogWithFilter(f.id)}
                   className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                     feed === f.id && !selectedCategory && gender === 'ALL'
-                      ? 'bg-[#2874f0] text-white shadow'
+                      ? 'bg-[#3976df] text-white shadow'
                       : 'bg-slate-100 text-slate-700 hover:bg-blue-50'
                   }`}
                 >
@@ -913,7 +915,7 @@ export function StorefrontView({
               <button
                 type="button"
                 onClick={() => void loadCatalog()}
-                className="mt-4 rounded-xl bg-[#2874f0] px-4 py-2 text-xs font-bold text-white"
+                className="mt-4 rounded-xl bg-[#3976df] px-4 py-2 text-xs font-bold text-white"
               >
                 Try Again
               </button>
@@ -951,7 +953,7 @@ export function StorefrontView({
           >
             {loading && (
               <>
-                <Loader2 className="h-4 w-4 animate-spin text-[#2874f0]" />
+                <Loader2 className="h-4 w-4 animate-spin text-[#3976df]" />
                 <span>Loading more products...</span>
               </>
             )}

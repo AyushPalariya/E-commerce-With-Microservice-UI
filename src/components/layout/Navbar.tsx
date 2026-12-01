@@ -59,7 +59,7 @@ export function Navbar({
     : 'U'
 
   return (
-    <header className="sticky top-0 z-40 bg-gradient-to-r from-[#1e5eff] via-[#2874f0] to-[#3685ff] text-white shadow-[0_8px_28px_-8px_rgba(30,94,255,0.45)]">
+    <header className="sticky top-0 z-40 border-b border-blue-100/80 bg-white/85 text-slate-900 shadow-[0_8px_28px_-16px_rgba(56,104,174,0.32)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         {/* Brand */}
         <button
@@ -68,18 +68,18 @@ export function Navbar({
           aria-label="Go to home"
           className="group flex items-center gap-2.5 text-left"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 shadow-inner backdrop-blur-md transition-transform duration-300 group-hover:rotate-12">
-            <Box className="h-5 w-5 text-[#ffe500]" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-100 shadow-sm transition-transform duration-300 group-hover:rotate-12">
+            <Box className="h-5 w-5 text-[#3976df]" />
           </div>
           <div>
-            <div className="font-display flex items-center gap-1.5 text-lg font-extrabold tracking-tight text-white">
+            <div className="font-display flex items-center gap-1.5 text-lg font-extrabold tracking-tight text-slate-900">
               AETHERIA
-              <span className="rounded bg-[#ffe500] px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[#0f172a]">
+              <span className="rounded-md bg-blue-100 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[#315ea8]">
                 3D
               </span>
             </div>
-            <p className="text-[10px] font-medium italic tracking-wide text-blue-100">
-              Explore <span className="font-bold text-[#ffe500]">Plus ✦</span>
+            <p className="text-[10px] font-medium italic tracking-wide text-slate-500">
+              Explore <span className="font-bold text-violet-500">Plus ✦</span>
             </p>
           </div>
         </button>
@@ -91,9 +91,9 @@ export function Navbar({
             onNavigate('store')
             onSearchSubmit(searchQuery)
           }}
-          className="order-3 flex w-full flex-1 items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-slate-800 shadow-md md:order-2 md:mx-4 md:max-w-xl"
+          className="order-3 flex w-full flex-1 items-center gap-2 rounded-xl border border-blue-100 bg-white/90 px-3.5 py-2 text-slate-800 shadow-[0_4px_16px_-8px_rgba(56,104,174,0.28)] md:order-2 md:mx-4 md:max-w-xl"
         >
-          <Search className="h-4 w-4 shrink-0 text-[#2874f0]" />
+          <Search className="h-4 w-4 shrink-0 text-[#3976df]" />
           <input
             type="text"
             value={searchQuery}
@@ -115,7 +115,7 @@ export function Navbar({
           )}
           <button
             type="submit"
-            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[#2874f0] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#1e5eff]"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[#3976df] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#2865c8]"
           >
             <Search className="h-3.5 w-3.5" />
             <span>Search</span>
@@ -130,18 +130,18 @@ export function Navbar({
             onClick={() => onNavigate('wishlist')}
             className={`relative flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
               activeView === 'wishlist'
-                ? 'bg-white text-[#2874f0] shadow'
-                : 'bg-white/12 text-white hover:bg-white/22'
+                ? 'bg-blue-100 text-[#315ea8] shadow-sm'
+                : 'bg-blue-50 text-slate-700 hover:bg-blue-100'
             }`}
           >
             <Heart
               className={`h-4 w-4 ${
-                activeView === 'wishlist' ? 'fill-[#ff4d6d] text-[#ff4d6d]' : 'text-white'
+                activeView === 'wishlist' ? 'fill-[#f06f91] text-[#f06f91]' : 'text-slate-500'
               }`}
             />
             <span className="hidden sm:inline">Wishlist</span>
             {wishlistCount > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ff4d6d] px-1 font-mono text-[10px] font-bold text-white">
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#f06f91] px-1 font-mono text-[10px] font-bold text-white">
                 {wishlistCount}
               </span>
             )}
@@ -153,10 +153,10 @@ export function Navbar({
               <button
                 type="button"
                 onClick={() => setMenuOpen((o) => !o)}
-                className="flex items-center gap-2 rounded-full border border-white/30 bg-white/15 py-1 pr-3 pl-1 text-left backdrop-blur-md transition hover:bg-white/25"
+                className="flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/80 py-1 pr-3 pl-1 text-left transition hover:bg-blue-100"
               >
                 {/* Circular Avatar */}
-                <div className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#ffe500] via-[#ff9f00] to-[#ff4d6d] font-display text-xs font-extrabold text-slate-900 shadow">
+                <div className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-blue-200 via-violet-200 to-pink-200 font-display text-xs font-extrabold text-slate-900 shadow-sm">
                   {profile?.img ? (
                     <img
                       src={profile.img}
@@ -167,11 +167,11 @@ export function Navbar({
                     initials
                   )}
                 </div>
-                <span className="max-w-[110px] truncate text-xs font-bold text-white">
+                <span className="max-w-[110px] truncate text-xs font-bold text-slate-800">
                   Hi, {session.name}
                 </span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 text-blue-100 transition-transform ${
+                  className={`h-3.5 w-3.5 text-slate-500 transition-transform ${
                     menuOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -184,7 +184,7 @@ export function Navbar({
                       <span className="text-xs font-extrabold text-slate-900">
                         Hi, {session.name}
                       </span>
-                      <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#2874f0]">
+                      <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#3976df]">
                         {session.role === 'ROLE_ADMIN' ? 'ADMIN' : 'MEMBER'}
                       </span>
                     </div>
@@ -197,9 +197,9 @@ export function Navbar({
                       setMenuOpen(false)
                       onNavigate('profile')
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2874f0]"
+                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#3976df]"
                   >
-                    <User className="h-4 w-4 text-[#2874f0]" />
+                    <User className="h-4 w-4 text-[#3976df]" />
                     <span>My Profile (Edit Details)</span>
                   </button>
 
@@ -209,7 +209,7 @@ export function Navbar({
                       setMenuOpen(false)
                       onNavigate('orders')
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2874f0]"
+                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#3976df]"
                   >
                     <Package className="h-4 w-4 text-[#ff9f00]" />
                     <span>My Orders</span>
@@ -221,7 +221,7 @@ export function Navbar({
                       setMenuOpen(false)
                       onNavigate('wishlist')
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2874f0]"
+                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#3976df]"
                   >
                     <Heart className="h-4 w-4 text-[#ff4d6d]" />
                     <span>Wishlist ({wishlistCount})</span>
@@ -247,7 +247,7 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="shimmer-btn relative overflow-hidden rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#2874f0] shadow-md transition hover:bg-blue-50"
+              className="shimmer-btn relative overflow-hidden rounded-xl bg-[#3976df] px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#2865c8]"
             >
               Login
             </button>
@@ -257,12 +257,12 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="relative flex items-center gap-1.5 rounded-xl bg-[#ff9f00] px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-md transition hover:bg-[#ffb300]"
+            className="relative flex items-center gap-1.5 rounded-xl bg-[#3976df] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#2865c8]"
           >
             <ShoppingCart className="h-4 w-4" />
             <span className="hidden sm:inline">Cart</span>
             {cartCount > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-slate-950 px-1 font-mono text-[10px] font-bold text-[#ffe500]">
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-white/20 px-1 font-mono text-[10px] font-bold text-white">
                 {cartCount}
               </span>
             )}

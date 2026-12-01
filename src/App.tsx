@@ -31,12 +31,12 @@ function AppShell() {
 
   if (isBootstrapping) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f3f6fb] px-4 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f2f7ff] px-4 text-center">
         <div className="glass-light flex flex-col items-center gap-4 rounded-3xl px-10 py-8">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50">
             <ShieldCheck className="h-6 w-6 text-emerald-600" />
           </div>
-          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#2874f0]">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#3976df]">
             <Loader2 className="h-4 w-4 animate-spin" />
             <span>Loading your store...</span>
           </div>
@@ -46,12 +46,12 @@ function AppShell() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#f3f6fb] text-slate-900">
-      {/* Subtle Bright Ambient Blurs */}
+    <div className="relative min-h-screen bg-[#f2f7ff] text-slate-900">
+      {/* Soft color accents behind the glass surfaces */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-40 left-1/4 h-[480px] w-[480px] rounded-full bg-blue-200/40 blur-[120px]" />
-        <div className="absolute top-1/3 -right-32 h-[420px] w-[420px] rounded-full bg-amber-100/50 blur-[120px]" />
-        <div className="absolute -bottom-32 left-10 h-[380px] w-[380px] rounded-full bg-teal-100/45 blur-[120px]" />
+        <div className="absolute -top-40 left-1/4 h-[480px] w-[480px] rounded-full bg-sky-200/45 blur-[120px]" />
+        <div className="absolute top-1/3 -right-32 h-[420px] w-[420px] rounded-full bg-violet-200/35 blur-[120px]" />
+        <div className="absolute -bottom-32 left-10 h-[380px] w-[380px] rounded-full bg-blue-100/65 blur-[120px]" />
       </div>
 
       <Navbar
@@ -84,7 +84,7 @@ function AppShell() {
         {activeView === 'admin' && <AdminStudioView />}
       </main>
 
-      <footer className="mt-8 border-t border-slate-200 bg-white">
+      <footer className="mt-8 border-t border-blue-100 bg-white/80 backdrop-blur-xl">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="font-display text-lg font-extrabold text-slate-900">AETHERIA 3D</div>
@@ -97,14 +97,14 @@ function AppShell() {
             <button
               type="button"
               onClick={goHome}
-              className="mt-3 block text-sm text-slate-500 transition hover:text-[#2874f0]"
+              className="mt-3 block text-sm text-slate-500 transition hover:text-[#3976df]"
             >
               Shop all products
             </button>
             <button
               type="button"
               onClick={() => setActiveView('wishlist')}
-              className="mt-2 block text-sm text-slate-500 transition hover:text-[#2874f0]"
+              className="mt-2 block text-sm text-slate-500 transition hover:text-[#3976df]"
             >
               My wishlist
             </button>
@@ -114,14 +114,14 @@ function AppShell() {
             <button
               type="button"
               onClick={() => setActiveView('orders')}
-              className="mt-3 block text-sm text-slate-500 transition hover:text-[#2874f0]"
+              className="mt-3 block text-sm text-slate-500 transition hover:text-[#3976df]"
             >
               My orders
             </button>
             <button
               type="button"
               onClick={() => setActiveView('profile')}
-              className="mt-2 block text-sm text-slate-500 transition hover:text-[#2874f0]"
+              className="mt-2 block text-sm text-slate-500 transition hover:text-[#3976df]"
             >
               My profile
             </button>

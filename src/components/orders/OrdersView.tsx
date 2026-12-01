@@ -70,7 +70,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
         <div className="glass-light rounded-3xl p-10">
-          <Package className="mx-auto h-12 w-12 text-[#2874f0]" />
+          <Package className="mx-auto h-12 w-12 text-[#3976df]" />
           <h2 className="font-display mt-4 text-2xl font-extrabold text-slate-900">Your Orders</h2>
           <p className="mt-2 text-sm text-slate-500">
             Login once to view your order history and complete Razorpay checkout.
@@ -78,7 +78,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
           <button
             type="button"
             onClick={onOpenAuth}
-            className="mt-6 rounded-xl bg-[#2874f0] px-6 py-3 text-sm font-bold text-white shadow"
+            className="mt-6 rounded-xl bg-[#3976df] px-6 py-3 text-sm font-bold text-white shadow"
           >
             Login Now
           </button>
@@ -102,7 +102,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
           description: `Order #${order.orderId}`,
           order_id: pay.raz_order_id,
           prefill: { name: order.name, email: session.email },
-          theme: { color: '#2874f0' },
+          theme: { color: '#3976df' },
           handler: () => {
             pushToast({
               type: 'success',
@@ -168,7 +168,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
         <button
           type="button"
           onClick={() => setSelectedOrderId(null)}
-          className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#2874f0] hover:text-blue-800"
+          className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#3976df] hover:text-blue-800"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to My Orders
@@ -181,7 +181,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
               Order #{selectedOrder.orderId}
             </h1>
           </div>
-          <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold capitalize text-[#2874f0]">
+          <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold capitalize text-[#3976df]">
             {getStatusLabel(selectedOrder.status)}
           </span>
         </div>
@@ -220,7 +220,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
                       className="flex flex-wrap items-center justify-between gap-4 py-4 first:pt-1 last:pb-1"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#2874f0]">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#3976df]">
                           <Package className="h-6 w-6" />
                         </div>
                         <div className="min-w-0">
@@ -296,7 +296,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
                 type="button"
                 disabled={payingId === selectedOrder.orderId}
                 onClick={() => void handlePayNow(selectedOrder)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#fb641b] px-4 py-3 text-sm font-bold text-white shadow transition hover:bg-orange-600 disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#3976df] px-4 py-3 text-sm font-bold text-white shadow transition hover:bg-orange-600 disabled:opacity-60"
               >
                 {payingId === selectedOrder.orderId ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -332,7 +332,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
 
       {loading && orders.length === 0 ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="h-8 w-8 animate-spin text-[#2874f0]" />
+          <Loader2 className="h-8 w-8 animate-spin text-[#3976df]" />
         </div>
       ) : orders.length === 0 ? (
         <div className="glass-light rounded-3xl p-12 text-center">
@@ -369,7 +369,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
                     }}
                     className="grid min-w-0 flex-1 grid-cols-[64px_minmax(0,1fr)_auto_16px] items-center gap-3 text-left sm:grid-cols-[76px_minmax(0,1fr)_auto_auto_16px]"
                   >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-blue-50 text-[#2874f0]">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-blue-50 text-[#3976df]">
                       <Package className="h-7 w-7" />
                     </div>
                     <div className="min-w-0">
@@ -412,7 +412,7 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
                           type="button"
                           disabled={payingId === order.orderId}
                           onClick={() => void handlePayNow(order)}
-                          className="flex items-center gap-1.5 rounded-lg bg-[#fb641b] px-3 py-2 text-xs font-bold text-white shadow disabled:opacity-60"
+                          className="flex items-center gap-1.5 rounded-lg bg-[#3976df] px-3 py-2 text-xs font-bold text-white shadow disabled:opacity-60"
                         >
                           {payingId === order.orderId ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />

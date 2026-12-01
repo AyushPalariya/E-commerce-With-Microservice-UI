@@ -41,7 +41,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
         <div className="glass-light rounded-3xl p-10">
-          <User className="mx-auto h-12 w-12 text-[#2874f0]" />
+          <User className="mx-auto h-12 w-12 text-[#3976df]" />
           <h2 className="font-display mt-4 text-2xl font-extrabold text-slate-900">
             Your Profile
           </h2>
@@ -51,7 +51,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
           <button
             type="button"
             onClick={onOpenAuth}
-            className="mt-6 rounded-xl bg-[#2874f0] px-6 py-3 text-sm font-bold text-white shadow"
+            className="mt-6 rounded-xl bg-[#3976df] px-6 py-3 text-sm font-bold text-white shadow"
           >
             Login Now
           </button>
@@ -110,7 +110,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
       <div className="space-y-5 lg:col-span-5">
         <div className="glass-light rounded-3xl p-6">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#2874f0] via-[#6c5ce7] to-[#ff4d6d] font-display text-xl font-extrabold text-white shadow-lg">
+            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#3976df] via-[#6c5ce7] to-[#ff4d6d] font-display text-xl font-extrabold text-white shadow-lg">
               {profile?.img ? (
                 <img src={profile.img} alt={session.name} className="h-full w-full object-cover" />
               ) : (
@@ -141,7 +141,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
             <button
               type="button"
               onClick={() => setIsEditing(true)}
-              className="flex items-center gap-1.5 rounded-xl bg-[#2874f0] px-4 py-2 text-xs font-bold text-white shadow transition hover:bg-[#1e5eff]"
+              className="flex items-center gap-1.5 rounded-xl bg-[#3976df] px-4 py-2 text-xs font-bold text-white shadow transition hover:bg-[#2865c8]"
             >
               <Edit3 className="h-3.5 w-3.5" />
               Edit Profile
@@ -191,7 +191,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
                 placeholder="Bhopal"
                 className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${
                   isEditing
-                    ? 'border-[#2874f0]/40 bg-white text-slate-900 focus:border-[#2874f0]'
+                    ? 'border-[#3976df]/40 bg-white text-slate-900 focus:border-[#3976df]'
                     : 'border-slate-200 bg-slate-50 text-slate-600'
                 }`}
               />
@@ -206,7 +206,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
                 placeholder="Madhya Pradesh"
                 className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${
                   isEditing
-                    ? 'border-[#2874f0]/40 bg-white text-slate-900 focus:border-[#2874f0]'
+                    ? 'border-[#3976df]/40 bg-white text-slate-900 focus:border-[#3976df]'
                     : 'border-slate-200 bg-slate-50 text-slate-600'
                 }`}
               />
@@ -221,7 +221,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
                 placeholder="India"
                 className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${
                   isEditing
-                    ? 'border-[#2874f0]/40 bg-white text-slate-900 focus:border-[#2874f0]'
+                    ? 'border-[#3976df]/40 bg-white text-slate-900 focus:border-[#3976df]'
                     : 'border-slate-200 bg-slate-50 text-slate-600'
                 }`}
               />
@@ -238,7 +238,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
               placeholder="123 MG Road"
               className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${
                 isEditing
-                  ? 'border-[#2874f0]/40 bg-white text-slate-900 focus:border-[#2874f0]'
+                  ? 'border-[#3976df]/40 bg-white text-slate-900 focus:border-[#3976df]'
                   : 'border-slate-200 bg-slate-50 text-slate-600'
               }`}
             />
@@ -254,7 +254,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
               placeholder="https://example.com/avatar.jpg"
               className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${
                 isEditing
-                  ? 'border-[#2874f0]/40 bg-white text-slate-900 focus:border-[#2874f0]'
+                  ? 'border-[#3976df]/40 bg-white text-slate-900 focus:border-[#3976df]'
                   : 'border-slate-200 bg-slate-50 text-slate-600'
               }`}
             />
@@ -274,7 +274,7 @@ export function ProfileView({ onOpenAuth }: ProfileViewProps) {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2874f0] to-[#1e5eff] px-6 py-2.5 text-sm font-bold text-white shadow-md hover:opacity-95"
+                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3976df] to-[#2865c8] px-6 py-2.5 text-sm font-bold text-white shadow-md hover:opacity-95"
               >
                 {saving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

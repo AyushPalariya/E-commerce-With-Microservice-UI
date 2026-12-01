@@ -170,7 +170,7 @@ export function AdminStudioView() {
           <button
             type="button"
             onClick={() => void refreshTab()}
-            className="flex items-center gap-1.5 rounded-xl bg-[#2874f0] px-4 py-2 text-xs font-bold text-white shadow-xs"
+            className="flex items-center gap-1.5 rounded-xl bg-[#3976df] px-4 py-2 text-xs font-bold text-white shadow-xs"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Sync
@@ -193,7 +193,7 @@ export function AdminStudioView() {
             onClick={() => setTab(id)}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
               tab === id
-                ? 'bg-[#2874f0] text-white shadow'
+                ? 'bg-[#3976df] text-white shadow'
                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
             }`}
           >
@@ -217,7 +217,7 @@ export function AdminStudioView() {
               value={pName}
               onChange={(e) => setPName(e.target.value)}
               placeholder="Product Name"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#2874f0]"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#3976df]"
             />
             <div className="grid grid-cols-2 gap-3">
               <input
@@ -225,12 +225,12 @@ export function AdminStudioView() {
                 value={pCategory}
                 onChange={(e) => setPCategory(e.target.value)}
                 placeholder="Category"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#2874f0]"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#3976df]"
               />
               <select
                 value={pGender}
                 onChange={(e) => setPGender(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-[#2874f0]"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-[#3976df]"
               >
                 <option value="UNISEX">UNISEX</option>
                 <option value="MALE">MALE</option>
@@ -245,7 +245,7 @@ export function AdminStudioView() {
               value={pDesc}
               onChange={(e) => setPDesc(e.target.value)}
               placeholder="Product description..."
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-[#2874f0]"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-[#3976df]"
             />
             <div className="grid grid-cols-3 gap-2.5">
               <input
@@ -295,7 +295,7 @@ export function AdminStudioView() {
             />
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#fb641b] py-3 text-sm font-extrabold text-white shadow hover:bg-[#f45106]"
+              className="w-full rounded-xl bg-[#3976df] py-3 text-sm font-extrabold text-white shadow hover:bg-[#2865c8]"
             >
               Publish Product & Stock
             </button>
@@ -350,7 +350,7 @@ export function AdminStudioView() {
                   className="rounded-xl border border-slate-100 bg-white p-3.5 shadow-xs"
                 >
                   <div className="font-bold text-slate-900">
-                    {st.name} <span className="font-mono text-xs text-[#2874f0]">#{st.productId}</span>
+                    {st.name} <span className="font-mono text-xs text-[#3976df]">#{st.productId}</span>
                   </div>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {st.colors?.flatMap((c) =>
@@ -359,7 +359,7 @@ export function AdminStudioView() {
                           key={`${c.color}-${s.size}`}
                           className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700"
                         >
-                          {c.color}/{s.size}: <strong className="text-[#2874f0]">{s.totalQuantity}</strong>
+                          {c.color}/{s.size}: <strong className="text-[#3976df]">{s.totalQuantity}</strong>
                         </span>
                       ))
                     )}
@@ -408,11 +408,11 @@ export function AdminStudioView() {
                 className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-white px-4 py-3 text-xs shadow-xs"
               >
                 <div>
-                  <span className="font-mono font-bold text-[#2874f0]">#{o.orderId}</span> ·{' '}
+                  <span className="font-mono font-bold text-[#3976df]">#{o.orderId}</span> ·{' '}
                   <span className="font-semibold text-slate-900">{o.name}</span> ({o.userEmail})
                 </div>
                 <div className="flex items-center gap-3 font-mono">
-                  <span className="rounded bg-blue-50 px-2 py-0.5 font-bold text-[#2874f0]">
+                  <span className="rounded bg-blue-50 px-2 py-0.5 font-bold text-[#3976df]">
                     {o.status}
                   </span>
                   <span className="font-extrabold text-slate-900">
@@ -439,7 +439,7 @@ export function AdminStudioView() {
               >
                 <div className="font-bold text-slate-900">{u.name}</div>
                 <div className="text-slate-500">{u.email}</div>
-                <div className="mt-1 font-mono text-[11px] font-bold text-[#2874f0]">
+                <div className="mt-1 font-mono text-[11px] font-bold text-[#3976df]">
                   ID #{u.id} · {u.phone_no}
                 </div>
                 {(u.city || u.country) && (

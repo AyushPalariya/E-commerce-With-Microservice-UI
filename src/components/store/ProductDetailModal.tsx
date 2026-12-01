@@ -104,7 +104,7 @@ export function ProductDetailModal({
         {/* Left: Interactive 3D Stage */}
         <div className="relative flex min-h-[340px] flex-col justify-between border-b border-slate-100 bg-gradient-to-br from-[#e8f0fe] via-[#f7faff] to-[#e6fcf5] p-5 lg:col-span-6 lg:min-h-[520px] lg:border-r lg:border-b-0">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-3 py-1 font-mono text-[11px] font-bold text-[#2874f0] shadow-xs">
+            <div className="flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-3 py-1 font-mono text-[11px] font-bold text-[#3976df] shadow-xs">
               <Box className="h-3.5 w-3.5" />
               {viewMode === '3d' ? 'Interactive 3D Orbit · Drag' : 'Lookbook Preview'}
             </div>
@@ -114,7 +114,7 @@ export function ProductDetailModal({
                 type="button"
                 onClick={() => setViewMode('3d')}
                 className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                  viewMode === '3d' ? 'bg-[#2874f0] text-white' : 'text-slate-600'
+                  viewMode === '3d' ? 'bg-[#3976df] text-white' : 'text-slate-600'
                 }`}
               >
                 <Box className="h-3.5 w-3.5" />
@@ -124,7 +124,7 @@ export function ProductDetailModal({
                 type="button"
                 onClick={() => setViewMode('photo')}
                 className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                  viewMode === 'photo' ? 'bg-[#2874f0] text-white' : 'text-slate-600'
+                  viewMode === 'photo' ? 'bg-[#3976df] text-white' : 'text-slate-600'
                 }`}
               >
                 <ImageIcon className="h-3.5 w-3.5" />
@@ -164,7 +164,7 @@ export function ProductDetailModal({
         <div className="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-6">
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-blue-50 px-3 py-0.5 font-mono text-[11px] font-bold uppercase text-[#2874f0]">
+              <span className="rounded-full bg-blue-50 px-3 py-0.5 font-mono text-[11px] font-bold uppercase text-[#3976df]">
                 {product.category}
               </span>
               <span className="rounded-full bg-slate-100 px-3 py-0.5 font-mono text-[11px] font-bold text-slate-700">
@@ -228,7 +228,7 @@ export function ProductDetailModal({
                       onClick={() => handleColorPick(col.color)}
                       className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${
                         active
-                          ? 'border-[#2874f0] bg-blue-50 text-[#2874f0]'
+                          ? 'border-[#3976df] bg-blue-50 text-[#3976df]'
                           : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                       }`}
                     >
@@ -260,7 +260,7 @@ export function ProductDetailModal({
                       onClick={() => setSelectedSize(sz.size)}
                       className={`rounded-xl border px-3.5 py-2 text-left transition ${
                         active
-                          ? 'border-[#2874f0] bg-blue-50 text-[#2874f0]'
+                          ? 'border-[#3976df] bg-blue-50 text-[#3976df]'
                           : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                       }`}
                     >
@@ -298,7 +298,7 @@ export function ProductDetailModal({
               type="button"
               onClick={() => handleAdd(false)}
               disabled={!sizeObj}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#ff9f00] px-5 py-3 text-sm font-extrabold text-slate-950 shadow transition hover:bg-[#ffb300] disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#3976df] px-5 py-3 text-sm font-extrabold text-slate-950 shadow transition hover:bg-[#2865c8] disabled:opacity-40"
             >
               <ShoppingCart className="h-4 w-4" />
               Add to Cart
@@ -308,7 +308,7 @@ export function ProductDetailModal({
               type="button"
               onClick={() => handleAdd(true)}
               disabled={!sizeObj}
-              className="shimmer-btn relative flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#fb641b] px-5 py-3 text-sm font-extrabold text-white shadow transition hover:bg-[#f45106] disabled:opacity-40"
+              className="shimmer-btn relative flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#3976df] px-5 py-3 text-sm font-extrabold text-white shadow transition hover:bg-[#2865c8] disabled:opacity-40"
             >
               Buy Now · {formatINR(finalPrice * qty)}
             </button>

@@ -15,7 +15,7 @@ export function ToastStack() {
           ) : toast.type === 'error' ? (
             <XCircle className="h-5 w-5 shrink-0 text-rose-600" />
           ) : (
-            <Info className="h-5 w-5 shrink-0 text-[#2874f0]" />
+            <Info className="h-5 w-5 shrink-0 text-[#3976df]" />
           )
 
         return (

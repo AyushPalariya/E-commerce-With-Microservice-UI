@@ -200,7 +200,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                   type="button"
                   onClick={() => resetFormState(m)}
                   className={`rounded-lg py-1.5 text-xs font-bold capitalize transition ${
-                    mode === m ? 'bg-[#2874f0] text-white shadow' : 'text-slate-600 hover:text-slate-900'
+                    mode === m ? 'bg-[#3976df] text-white shadow' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {m === 'forgot' ? 'Reset' : m}
@@ -218,7 +218,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               <form onSubmit={(e) => void handleLogin(e)} className="space-y-4">
                 <div>
                   <label className="mb-1 block text-xs font-bold text-slate-700">Email</label>
-                  <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus-within:border-[#2874f0] focus-within:bg-white">
+                  <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus-within:border-[#3976df] focus-within:bg-white">
                     <Mail className="h-4 w-4 text-slate-400" />
                     <input
                       type="email"
@@ -233,7 +233,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
 
                 <div>
                   <label className="mb-1 block text-xs font-bold text-slate-700">Password</label>
-                  <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus-within:border-[#2874f0] focus-within:bg-white">
+                  <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus-within:border-[#3976df] focus-within:bg-white">
                     <Lock className="h-4 w-4 text-slate-400" />
                     <input
                       type="password"
@@ -249,7 +249,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="shimmer-btn relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#fb641b] py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#f45106] disabled:opacity-60"
+                  className="shimmer-btn relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#3976df] py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#2865c8] disabled:opacity-60"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                   <span>{loading ? 'Signing In...' : 'Login & Start Refresh Session'}</span>
@@ -308,7 +308,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                       type="button"
                       disabled={loading}
                       onClick={() => void handleSendOtp('register')}
-                      className="rounded-xl bg-blue-50 px-3 text-xs font-bold text-[#2874f0] hover:bg-blue-100"
+                      className="rounded-xl bg-blue-50 px-3 text-xs font-bold text-[#3976df] hover:bg-blue-100"
                     >
                       {otpSent ? 'Resend' : 'Send OTP'}
                     </button>
@@ -328,7 +328,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                       type="button"
                       disabled={loading}
                       onClick={() => void handleValidateOtp()}
-                      className="rounded-lg bg-[#2874f0] px-3 py-1 text-xs font-bold text-white"
+                      className="rounded-lg bg-[#3976df] px-3 py-1 text-xs font-bold text-white"
                     >
                       Verify
                     </button>
@@ -359,7 +359,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="shimmer-btn relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#fb641b] py-3 text-sm font-extrabold text-white shadow-lg disabled:opacity-60"
+                  className="shimmer-btn relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#3976df] py-3 text-sm font-extrabold text-white shadow-lg disabled:opacity-60"
                 >
                   {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>Create Account & Auto-Sign In</span>
@@ -389,7 +389,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                       type="button"
                       disabled={loading}
                       onClick={() => void handleSendOtp('forgot')}
-                      className="rounded-xl bg-blue-50 px-3 text-xs font-bold text-[#2874f0]"
+                      className="rounded-xl bg-blue-50 px-3 text-xs font-bold text-[#3976df]"
                     >
                       Get OTP
                     </button>
@@ -398,7 +398,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
 
                 {otpSent && !otpVerified && (
                   <div className="flex gap-2 rounded-xl border border-blue-200 bg-blue-50 p-2.5">
-                    <KeyRound className="h-4 w-4 self-center text-[#2874f0]" />
+                    <KeyRound className="h-4 w-4 self-center text-[#3976df]" />
                     <input
                       type="text"
                       value={otpCode}
@@ -410,7 +410,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                       type="button"
                       disabled={loading}
                       onClick={() => void handleValidateOtp()}
-                      className="rounded-lg bg-[#2874f0] px-3 py-1 text-xs font-bold text-white"
+                      className="rounded-lg bg-[#3976df] px-3 py-1 text-xs font-bold text-white"
                     >
                       Validate
                     </button>
@@ -446,7 +446,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full rounded-xl bg-[#2874f0] py-3 text-sm font-extrabold text-white"
+                      className="w-full rounded-xl bg-[#3976df] py-3 text-sm font-extrabold text-white"
                     >
                       Update Password
                     </button>
