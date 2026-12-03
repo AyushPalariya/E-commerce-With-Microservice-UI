@@ -5,8 +5,8 @@ import type { ApiErrorBody } from '../types/api'
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
 const PUBLIC_AUTH_PATHS = [
-  '/auth/login',
-  '/auth/register',
+  '/auth/user/login',
+  '/auth/user/register',
   '/auth/send-otp',
   '/auth/valid-otp',
   '/auth/forgotPassword',

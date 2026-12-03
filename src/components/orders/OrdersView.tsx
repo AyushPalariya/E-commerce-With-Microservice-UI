@@ -8,7 +8,6 @@ import {
   Mail,
   Package,
   Search,
-  Trash2,
   UserRound,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -42,7 +41,6 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
   const [orders, setOrders] = useState<OrderPlace[]>([])
   const [loading, setLoading] = useState(true)
   const [payingId, setPayingId] = useState<number | null>(null)
-  const [deletingId, setDeletingId] = useState<number | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null)
 
@@ -128,19 +126,6 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
       })
     } finally {
       setPayingId(null)
-    }
-  }
-
-  const handleDeleteOrder = async (orderId: number) => {
-    setDeletingId(orderId)
-    try {
-      await orderApi.deleteOrder(orderId)
-      setOrders((prev) => prev.filter((order) => order.orderId !== orderId))
-      pushToast({ type: 'success', title: `Order #${orderId} cancelled` })
-    } catch (err) {
-      pushToast({ type: 'error', title: 'Delete failed', detail: extractApiError(err) })
-    } finally {
-      setDeletingId(null)
     }
   }
 
@@ -420,24 +405,6 @@ export function OrdersView({ onOpenAuth }: OrdersViewProps) {
                             <CreditCard className="h-3.5 w-3.5" />
                           )}
                           Pay Now
-                        </button>
-                      )}
-                      {order.orderId && (
-                        <button
-                          type="button"
-                          disabled={deletingId === order.orderId}
-                          onClick={() => {
-                            if (order.orderId) void handleDeleteOrder(order.orderId)
-                          }}
-                          className="rounded-lg border border-slate-200 bg-white p-2 text-slate-400 hover:border-rose-300 hover:text-rose-600 disabled:opacity-60"
-                          title="Delete Order"
-                          aria-label={`Delete order ${order.orderId}`}
-                        >
-                          {deletingId === order.orderId ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <Trash2 className="h-4 w-4" />
-                          )}
                         </button>
                       )}
                     </div>

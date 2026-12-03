@@ -24,12 +24,12 @@ export const authApi = {
   },
 
   register: async (payload: UserRegistrationRequest) => {
-    const { data } = await apiClient.post('/auth/register', payload)
+    const { data } = await apiClient.post('/auth/user/register', payload)
     return data
   },
 
   login: async (email: string, password: string) => {
-    const { data } = await apiClient.post<LoginResponse>('/auth/login', { email, password })
+    const { data } = await apiClient.post<LoginResponse>('/auth/user/login', { email, password })
     return data
   },
 
