@@ -965,6 +965,7 @@ export function StorefrontView({
         product={inspected?.product || null}
         initialColor={inspected?.color}
         onClose={() => setInspected(null)}
+        onProductSelect={(product, color) => setInspected({ product, color })}
         onRecentlyViewedUpdated={handleRecentlyViewedUpdated}
       />
     </div>

@@ -128,6 +128,7 @@ export function WishlistView({ onBrowseStore }: WishlistViewProps) {
         product={inspected?.product || null}
         initialColor={inspected?.color}
         onClose={() => setInspected(null)}
+        onProductSelect={(product, color) => setInspected({ product, color })}
       />
     </div>
   )

@@ -4,6 +4,13 @@ import type { ApiErrorBody } from '../types/api'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
+export function resolveApiResourceUrl(resourceUrl: string) {
+  if (!resourceUrl || /^(https?:)?\/\//i.test(resourceUrl) || /^(data|blob):/i.test(resourceUrl)) {
+    return resourceUrl
+  }
+  return `${API_BASE.replace(/\/$/, '')}/${resourceUrl.replace(/^\//, '')}`
+}
+
 const PUBLIC_AUTH_PATHS = [
   '/auth/user/login',
   '/auth/user/register',

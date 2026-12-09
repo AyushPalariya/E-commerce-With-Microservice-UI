@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { Box, Check, Heart, Image as ImageIcon, Minus, Plus, ShoppingCart, Star, X } from 'lucide-react'
+import { Check, Heart, Minus, Plus, ShoppingCart, Star, X } from 'lucide-react'
+import { DEMO_PRODUCTS } from '../../data/demoCatalog'
 import type { Product } from '../../types/api'
 import { computeDiscountedPrice, useStore } from '../../context/StoreContext'
 import { useAuth } from '../../context/AuthContext'
 import { productApi } from '../../services/api'
+import { extractApiError } from '../../services/apiClient'
 import { formatINR, resolveSwatchHex } from '../../utils/colorSwatch'
-import { Product3DViewer } from '../three/Product3DViewer'
 import { ProductArtwork } from '../ui/ProductArtwork'
 
 interface ProductDetailModalProps {
   product: Product | null
   initialColor?: string
   onClose: () => void
+  onProductSelect: (product: Product, colorName: string) => void
   onRecentlyViewedUpdated?: (items: Product[]) => void
 }
 
@@ -19,21 +21,28 @@ export function ProductDetailModal({
   product,
   initialColor,
   onClose,
+  onProductSelect,
   onRecentlyViewedUpdated,
 }: ProductDetailModalProps) {
-  const { addToCart, setIsCartOpen, isWishlisted, toggleWishlist, trackLocalRecent } = useStore()
+  const { addToCart, setIsCartOpen, isWishlisted, toggleWishlist, trackLocalRecent, demoMode } =
+    useStore()
   const { session } = useAuth()
   const [selectedColor, setSelectedColor] = useState('')
   const [selectedSize, setSelectedSize] = useState('')
   const [qty, setQty] = useState(1)
-  const [viewMode, setViewMode] = useState<'3d' | 'photo'>('3d')
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>([])
+  const [relatedLoading, setRelatedLoading] = useState(false)
+  const [relatedError, setRelatedError] = useState<string | null>(null)
 
   const onRecentCbRef = useRef(onRecentlyViewedUpdated)
   onRecentCbRef.current = onRecentlyViewedUpdated
   const trackLocalRef = useRef(trackLocalRecent)
   trackLocalRef.current = trackLocalRecent
+  const modalContentRef = useRef<HTMLDivElement | null>(null)
 
   const productId = product?.id ?? null
+  const productCategory = product?.category ?? ''
+  const productGender = product?.gender ?? ''
   const sessionId = session?.id ?? null
 
   useEffect(() => {
@@ -43,7 +52,6 @@ export function ProductDetailModal({
     setSelectedColor(firstColor?.color || '')
     setSelectedSize(firstColor?.sizes?.[0]?.size || '')
     setQty(1)
-    setViewMode('3d')
     trackLocalRef.current(product)
 
     if (sessionId) {
@@ -56,6 +64,52 @@ export function ProductDetailModal({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productId, initialColor, sessionId])
+
+  useEffect(() => {
+    modalContentRef.current?.scrollTo({ top: 0 })
+  }, [productId])
+
+  useEffect(() => {
+    let cancelled = false
+
+    if (productId === null || !productCategory) {
+      setRelatedProducts([])
+      setRelatedLoading(false)
+      setRelatedError(null)
+      return
+    }
+
+    const loadRelatedProducts = async () => {
+      setRelatedLoading(true)
+      setRelatedError(null)
+
+      try {
+        const category = productCategory.toLowerCase()
+        const candidates = demoMode
+          ? DEMO_PRODUCTS.filter((item) => item.category.toLowerCase() === category)
+          : (await productApi.byCategory(productCategory, 0, 12)).content
+        const related = candidates
+          .filter((item) => item.id !== productId)
+          .sort((a, b) => {
+            const aGenderMatch = a.gender.toLowerCase() === productGender.toLowerCase() ? 1 : 0
+            const bGenderMatch = b.gender.toLowerCase() === productGender.toLowerCase() ? 1 : 0
+            return bGenderMatch - aGenderMatch || (b.avgRating ?? 0) - (a.avgRating ?? 0)
+          })
+          .slice(0, 4)
+
+        if (!cancelled) setRelatedProducts(related)
+      } catch (error) {
+        if (!cancelled) setRelatedError(extractApiError(error, 'Unable to load related products'))
+      } finally {
+        if (!cancelled) setRelatedLoading(false)
+      }
+    }
+
+    void loadRelatedProducts()
+    return () => {
+      cancelled = true
+    }
+  }, [demoMode, productCategory, productGender, productId])
 
   if (!product) return null
 
@@ -90,6 +144,7 @@ export function ProductDetailModal({
       onClick={onClose}
     >
       <div
+        ref={modalContentRef}
         onClick={(e) => e.stopPropagation()}
         className="glass-light relative grid max-h-[92vh] w-full max-w-5xl grid-cols-1 overflow-y-auto rounded-3xl bg-white lg:grid-cols-12"
       >
@@ -101,55 +156,19 @@ export function ProductDetailModal({
           <X className="h-4 w-4" />
         </button>
 
-        {/* Left: Interactive 3D Stage */}
+        {/* Product image */}
         <div className="relative flex min-h-[340px] flex-col justify-between border-b border-slate-100 bg-gradient-to-br from-[#e8f0fe] via-[#f7faff] to-[#e6fcf5] p-5 lg:col-span-6 lg:min-h-[520px] lg:border-r lg:border-b-0">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-3 py-1 font-mono text-[11px] font-bold text-[#3976df] shadow-xs">
-              <Box className="h-3.5 w-3.5" />
-              {viewMode === '3d' ? 'Interactive 3D Orbit · Drag' : 'Lookbook Preview'}
-            </div>
-
-            <div className="flex rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
-              <button
-                type="button"
-                onClick={() => setViewMode('3d')}
-                className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                  viewMode === '3d' ? 'bg-[#3976df] text-white' : 'text-slate-600'
-                }`}
-              >
-                <Box className="h-3.5 w-3.5" />
-                3D
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('photo')}
-                className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                  viewMode === 'photo' ? 'bg-[#3976df] text-white' : 'text-slate-600'
-                }`}
-              >
-                <ImageIcon className="h-3.5 w-3.5" />
-                Photo
-              </button>
-            </div>
-          </div>
-
           <div className="relative my-2 h-[320px] w-full flex-1 lg:h-[400px]">
-            {viewMode === '3d' ? (
-              <Product3DViewer
-                colorName={colorObj?.color || 'Blue'}
+            <div className="absolute inset-y-0 -right-5 -left-5 overflow-hidden bg-white">
+              <ProductArtwork
+                src={colorObj?.images}
+                name={product.name}
                 category={product.category}
-                isSale={product.onSale || discount > 0}
+                colorName={colorObj?.color}
+                imageFit="contain"
+                className="p-3"
               />
-            ) : (
-              <div className="h-full w-full overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <ProductArtwork
-                  src={colorObj?.images}
-                  name={product.name}
-                  category={product.category}
-                  colorName={colorObj?.color}
-                />
-              </div>
-            )}
+            </div>
           </div>
 
           <div className="flex items-center justify-between text-[11px] text-slate-600">
@@ -271,6 +290,7 @@ export function ProductDetailModal({
                 })}
               </div>
             </div>
+
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
@@ -314,6 +334,69 @@ export function ProductDetailModal({
             </button>
           </div>
         </div>
+
+        <section className="border-t border-slate-100 bg-white p-6 sm:p-8 lg:col-span-12">
+          <div className="mb-4">
+            <h3 className="font-display text-xl font-medium text-slate-900">Similar Products</h3>
+            <p className="mt-1 text-sm font-medium text-slate-700">
+              More styles from {product.category}
+            </p>
+          </div>
+
+          {relatedLoading ? (
+            <p className="text-sm text-slate-500">Finding similar products...</p>
+          ) : relatedError ? (
+            <p role="status" className="text-sm text-rose-600">
+              Couldn’t load similar products: {relatedError}
+            </p>
+          ) : relatedProducts.length > 0 ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+              {relatedProducts.map((relatedProduct) => {
+                const color = relatedProduct.colors?.[0]
+                const size = color?.sizes?.[0]
+                const price = size
+                  ? computeDiscountedPrice(size.amount, relatedProduct.discountPercentage)
+                  : null
+
+                return (
+                  <button
+                    key={relatedProduct.id}
+                    type="button"
+                    onClick={() => onProductSelect(relatedProduct, color?.color || '')}
+                    aria-label={`View ${relatedProduct.name}`}
+                    className="group overflow-hidden rounded-xl border border-slate-200 bg-white text-left transition hover:border-[#3976df] hover:shadow-md"
+                  >
+                    <div className="h-28 overflow-hidden sm:h-36">
+                      <ProductArtwork
+                        src={color?.images}
+                        name={relatedProduct.name}
+                        category={relatedProduct.category}
+                        colorName={color?.color}
+                        fallbackStyle="transparent"
+                        className="transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-3">
+                      <p className="truncate font-mono text-[10px] font-bold uppercase text-[#3976df]">
+                        {relatedProduct.category}
+                      </p>
+                      <p className="mt-1 line-clamp-1 text-sm font-bold text-slate-900">
+                        {relatedProduct.name}
+                      </p>
+                      {price !== null && (
+                        <p className="mt-1 font-mono text-sm font-extrabold text-slate-900">
+                          {formatINR(price)}
+                        </p>
+                      )}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">No similar products found.</p>
+          )}
+        </section>
       </div>
     </div>
   )

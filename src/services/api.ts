@@ -160,8 +160,37 @@ export const orderApi = {
   },
 
   getMyOrders: async () => {
-    const { data } = await apiClient.get<OrderPlace[]>('/order/my-orders')
-    return data
+    const { data: firstPage } = await apiClient.get<OrderPlace[] | PageResponse<OrderPlace>>(
+      '/order/my-orders',
+      { params: { page: 0, size: 100 } }
+    )
+    if (Array.isArray(firstPage)) return firstPage
+    if (!Array.isArray(firstPage.content) || !Number.isInteger(firstPage.totalPages)) {
+      throw new Error('Unexpected response while loading your orders')
+    }
+
+    const pages = [firstPage]
+    for (let start = 1; start < firstPage.totalPages; start += 4) {
+      const pageNumbers = Array.from(
+        { length: Math.min(4, firstPage.totalPages - start) },
+        (_, index) => start + index
+      )
+      const responses = await Promise.all(
+        pageNumbers.map((page) =>
+          apiClient.get<PageResponse<OrderPlace>>('/order/my-orders', {
+            params: { page, size: 100 },
+          })
+        )
+      )
+      for (const response of responses) {
+        if (!Array.isArray(response.data.content)) {
+          throw new Error('Unexpected response while loading your orders')
+        }
+        pages.push(response.data)
+      }
+    }
+
+    return pages.flatMap((page) => page.content)
   },
 
   deleteOrder: async (orderId: number) => {

@@ -48,19 +48,8 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
             name={product.name}
             category={product.category}
             colorName={activeColor?.color}
+            className="scale-[1.08]"
           />
-
-          {/* Discount & Gender Badges */}
-          <div className="pointer-events-none absolute top-2 left-2 flex flex-wrap items-center gap-1">
-            {(product.onSale || discount > 0) && (
-              <span className="rounded-full bg-gradient-to-r from-[#ff4d6d] to-[#ff758f] px-2 py-0.5 font-mono text-[9px] font-extrabold text-white shadow">
-                {discount}% OFF
-              </span>
-            )}
-            <span className="rounded-full border border-slate-200 bg-white/90 px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-slate-700 shadow-xs">
-              {product.gender}
-            </span>
-          </div>
 
           {/* Wishlist Heart */}
           <button
@@ -76,14 +65,6 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
             />
           </button>
 
-          {/* Rating Pill */}
-          {product.avgRating !== undefined && product.avgRating > 0 && (
-            <div className="pointer-events-none absolute bottom-2 left-2 flex items-center gap-0.5 rounded-md bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white shadow">
-              {product.avgRating.toFixed(1)}
-              <Star className="h-2.5 w-2.5 fill-white text-white" />
-            </div>
-          )}
-
           {/* Hover 3D Inspect Pill */}
           <div className="absolute right-2 bottom-2 translate-y-1 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
             <span className="inline-flex items-center gap-1 rounded-full bg-[#3976df] px-2 py-0.5 text-[10px] font-bold text-white shadow">
@@ -94,12 +75,26 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
         </div>
 
         {/* Compact Details for 6-in-a-row */}
-        <div className="flex flex-1 flex-col justify-between p-2.5">
+        <div className="flex flex-1 flex-col justify-between p-2">
           <div>
-            <div className="flex items-center justify-between gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <span className="truncate font-mono text-[9px] font-bold uppercase tracking-wider text-[#3976df]">
                 {product.category}
               </span>
+              <span className="rounded-full border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase text-slate-600">
+                {product.gender}
+              </span>
+              {product.avgRating !== undefined && product.avgRating > 0 && (
+                <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-600 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">
+                  {product.avgRating.toFixed(1)}
+                  <Star className="h-2.5 w-2.5 fill-white text-white" />
+                </span>
+              )}
+              {(product.onSale || discount > 0) && (
+                <span className="rounded-full bg-gradient-to-r from-[#ff4d6d] to-[#ff758f] px-1.5 py-0.5 font-mono text-[8px] font-extrabold text-white">
+                  {discount}% OFF
+                </span>
+              )}
             </div>
             <h3 className="font-display mt-0.5 line-clamp-1 text-xs font-bold text-slate-900 group-hover:text-[#3976df]">
               {product.name}
@@ -107,7 +102,7 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
             <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-500">{product.description}</p>
           </div>
 
-          <div className="mt-2.5 space-y-2">
+          <div className="mt-2 space-y-1.5">
             {/* Color Swatches */}
             {colors.length > 0 && (
               <div className="flex items-center gap-1">
@@ -139,7 +134,7 @@ export function ProductCard3D({ product, onInspect }: ProductCard3DProps) {
             )}
 
             {/* Price & Quick Add */}
-            <div className="flex items-center justify-between gap-1 border-t border-slate-100 pt-2">
+            <div className="flex items-center justify-between gap-1 border-t border-slate-100 pt-1.5">
               <div className="min-w-0">
                 <div className="font-mono text-sm font-extrabold text-slate-900">
                   {formatINR(finalPrice)}
