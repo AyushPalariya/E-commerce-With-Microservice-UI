@@ -68,6 +68,17 @@ export interface Product {
   onSale?: boolean
 }
 
+export interface ProductFilters {
+  search?: string
+  averageRating?: number
+  gender?: string
+  onSale?: boolean
+  color?: string
+  product_size?: string
+  minPrice?: number
+  maxPrice?: number
+}
+
 export interface PageResponse<T> {
   content: T[]
   totalElements: number

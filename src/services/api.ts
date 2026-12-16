@@ -7,6 +7,7 @@ import type {
   PageResponse,
   PaymentResponseDto,
   Product,
+  ProductFilters,
   ReservationEntity,
   UserProfile,
   UserRegistrationRequest,
@@ -49,20 +50,23 @@ export const authApi = {
 }
 
 export const productApi = {
-  getAll: async (page = 0, size = 12) => {
-    const { data } = await apiClient.get<PageResponse<Product>>('/products/getAll', { params: { page, size } })
+  getAll: async (page = 0, size = 12, filters: ProductFilters = {}) => {
+    const params: Record<string, string | number | boolean> = { page, size }
+    for (const [key, value] of Object.entries(filters)) {
+      if (value === undefined || value === null) continue
+      if (typeof value === 'string') {
+        if (value.trim()) params[key] = value.trim()
+        continue
+      }
+      params[key] = value
+    }
+
+    const { data } = await apiClient.get<PageResponse<Product>>('/products/getAll', { params })
     return data
   },
 
   getById: async (id: number) => {
     const { data } = await apiClient.get<Product>(`/products/get/${id}`)
-    return data
-  },
-
-  search: async (keyword: string, page = 0, size = 12) => {
-    const { data } = await apiClient.get<PageResponse<Product>>('/products/search', {
-      params: { keyword, page, size },
-    })
     return data
   },
 

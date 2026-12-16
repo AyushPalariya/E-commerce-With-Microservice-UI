@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import {
   AlertTriangle,
   ArrowRight,
@@ -8,6 +8,7 @@ import {
   History,
   Loader2,
   Percent,
+  SlidersHorizontal,
   Sparkles,
   Tag,
   Zap,
@@ -17,7 +18,7 @@ import { useAuth } from '../../context/AuthContext'
 import { computeDiscountedPrice, useStore } from '../../context/StoreContext'
 import { productApi } from '../../services/api'
 import { extractApiError } from '../../services/apiClient'
-import type { Product, ProductGender } from '../../types/api'
+import type { Product, ProductFilters, ProductGender } from '../../types/api'
 import { formatINR } from '../../utils/colorSwatch'
 import { Hero3DCanvas } from '../three/Hero3DCanvas'
 import { ProductArtwork } from '../ui/ProductArtwork'
@@ -26,6 +27,25 @@ import { ProductDetailModal } from './ProductDetailModal'
 
 type FeedFilter = 'all' | 'new' | 'sale' | 'trending' | 'discount10' | 'discount30'
 type GenderFilter = 'ALL' | ProductGender
+type ProductFilterDraft = {
+  averageRating: string
+  gender: string
+  onSale: string
+  color: string
+  productSize: string
+  minPrice: string
+  maxPrice: string
+}
+
+const EMPTY_PRODUCT_FILTER_DRAFT: ProductFilterDraft = {
+  averageRating: '',
+  gender: '',
+  onSale: '',
+  color: '',
+  productSize: '',
+  minPrice: '',
+  maxPrice: '',
+}
 
 const HERO_SLIDES = [
   {
@@ -229,6 +249,10 @@ export function StorefrontView({
   const [feed, setFeed] = useState<FeedFilter>('all')
   const [selectedCategory, setSelectedCategory] = useState<string>('')
   const [gender, setGender] = useState<GenderFilter>('ALL')
+  const [productFilterDraft, setProductFilterDraft] = useState<ProductFilterDraft>({ ...EMPTY_PRODUCT_FILTER_DRAFT })
+  const [productFilters, setProductFilters] = useState<ProductFilters>({})
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [filterValidationError, setFilterValidationError] = useState('')
   const [page, setPage] = useState(0)
   const [totalPages, setTotalPages] = useState(1)
   const [loading, setLoading] = useState(true)
@@ -237,7 +261,7 @@ export function StorefrontView({
   const [inspected, setInspected] = useState<{ product: Product; color: string } | null>(null)
   const loadMoreRef = useRef<HTMLDivElement | null>(null)
   const catalogRequestId = useRef(0)
-  const filterKey = JSON.stringify([demoMode, searchKeyword, selectedCategory, gender, feed])
+  const filterKey = JSON.stringify([demoMode, searchKeyword, selectedCategory, gender, feed, productFilters])
   const filterKeyRef = useRef(filterKey)
   const loadedFilterKeyRef = useRef<string | null>(null)
   const previousFilterKey = useRef(filterKey)
@@ -318,6 +342,44 @@ export function StorefrontView({
       } else if (feed === 'new') {
         filtered = [...filtered].reverse()
       }
+      const minimumRating = productFilters.averageRating
+      if (minimumRating !== undefined) {
+        filtered = filtered.filter((product) => (product.avgRating ?? 0) >= minimumRating)
+      }
+      const filteredGender = productFilters.gender
+      if (filteredGender) {
+        filtered = filtered.filter((product) => product.gender.toUpperCase() === filteredGender.toUpperCase())
+      }
+      const saleStatus = productFilters.onSale
+      if (saleStatus !== undefined) {
+        filtered = filtered.filter((product) => Boolean(product.onSale) === saleStatus)
+      }
+      const selectedColor = productFilters.color
+      if (selectedColor) {
+        filtered = filtered.filter((product) =>
+          product.colors.some((color) => color.color.toLowerCase().includes(selectedColor.toLowerCase()))
+        )
+      }
+      const selectedSize = productFilters.product_size
+      if (selectedSize) {
+        filtered = filtered.filter((product) =>
+          product.colors.some((color) =>
+            color.sizes.some((size) => size.size.toLowerCase() === selectedSize.toLowerCase())
+          )
+        )
+      }
+      const minimumPrice = productFilters.minPrice
+      const maximumPrice = productFilters.maxPrice
+      if (minimumPrice !== undefined || maximumPrice !== undefined) {
+        filtered = filtered.filter((product) => {
+          const prices = product.colors.flatMap((color) => color.sizes.map((size) => size.amount))
+          const lowestPrice = prices.length > 0 ? Math.min(...prices) : 0
+          return (
+            (minimumPrice === undefined || lowestPrice >= minimumPrice) &&
+            (maximumPrice === undefined || lowestPrice <= maximumPrice)
+          )
+        })
+      }
       setProducts(filtered)
       setTotalPages(1)
       loadedFilterKeyRef.current = filterKey
@@ -327,8 +389,11 @@ export function StorefrontView({
 
     try {
       let res
-      if (searchKeyword.trim()) {
-        res = await productApi.search(searchKeyword.trim(), page, 12)
+      if (searchKeyword.trim() || Object.keys(productFilters).length > 0) {
+        res = await productApi.getAll(page, 12, {
+          ...productFilters,
+          search: searchKeyword.trim() || undefined,
+        })
       } else if (selectedCategory) {
         res = await productApi.byCategory(selectedCategory, page, 12)
       } else if (gender !== 'ALL') {
@@ -373,7 +438,7 @@ export function StorefrontView({
     } finally {
       if (requestId === catalogRequestId.current) setLoading(false)
     }
-  }, [demoMode, searchKeyword, selectedCategory, gender, feed, page, filterKey])
+  }, [demoMode, searchKeyword, selectedCategory, gender, feed, page, filterKey, productFilters])
 
   useEffect(() => {
     void loadPublicShelves()
@@ -441,10 +506,42 @@ export function StorefrontView({
   const recentlyViewed =
     !demoMode && sessionId && serverRecent.length > 0 ? serverRecent : localRecent.slice(0, 10)
   const hasSearch = searchKeyword.trim().length > 0
-  const showCatalogOnly = hasSearch || Boolean(selectedCategory)
+  const showCatalogOnly = hasSearch || Boolean(selectedCategory) || Object.keys(productFilters).length > 0
   const hasMore = page + 1 < totalPages
+  const clearProductFilters = () => {
+    setProductFilterDraft({ ...EMPTY_PRODUCT_FILTER_DRAFT })
+    setProductFilters({})
+    setFilterValidationError('')
+    setPage(0)
+  }
+
+  const applyProductFilters = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const minPrice = productFilterDraft.minPrice.trim() ? Number(productFilterDraft.minPrice) : undefined
+    const maxPrice = productFilterDraft.maxPrice.trim() ? Number(productFilterDraft.maxPrice) : undefined
+    if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
+      setFilterValidationError('Minimum price cannot be greater than maximum price.')
+      return
+    }
+
+    setFilterValidationError('')
+    setSelectedCategory('')
+    setGender('ALL')
+    setFeed('all')
+    const filters: ProductFilters = {}
+    if (productFilterDraft.averageRating) filters.averageRating = Number(productFilterDraft.averageRating)
+    if (productFilterDraft.gender) filters.gender = productFilterDraft.gender
+    if (productFilterDraft.onSale !== '') filters.onSale = productFilterDraft.onSale === 'true'
+    if (productFilterDraft.color.trim()) filters.color = productFilterDraft.color.trim()
+    if (productFilterDraft.productSize.trim()) filters.product_size = productFilterDraft.productSize.trim()
+    if (minPrice !== undefined) filters.minPrice = minPrice
+    if (maxPrice !== undefined) filters.maxPrice = maxPrice
+    setProductFilters(filters)
+    setPage(0)
+  }
 
   const jumpToCatalogWithFilter = (nextFeed: FeedFilter) => {
+    clearProductFilters()
     setSelectedCategory('')
     setGender('ALL')
     setFeed(nextFeed)
@@ -453,6 +550,7 @@ export function StorefrontView({
   }
 
   const selectGender = (g: GenderFilter) => {
+    clearProductFilters()
     setSelectedCategory('')
     setFeed('all')
     setGender(g)
@@ -461,6 +559,7 @@ export function StorefrontView({
   }
 
   const selectCategory = (cat: string) => {
+    clearProductFilters()
     setGender('ALL')
     setFeed('all')
     setSelectedCategory(cat === selectedCategory ? '' : cat)
@@ -888,8 +987,130 @@ export function StorefrontView({
                 Clear Category
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((open) => !open)}
+              aria-expanded={filtersOpen}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                filtersOpen || Object.keys(productFilters).length > 0
+                  ? 'bg-[#3976df] text-white shadow'
+                  : 'bg-slate-100 text-slate-700 hover:bg-blue-50'
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              Filters
+              {Object.keys(productFilters).length > 0 && ` (${Object.keys(productFilters).length})`}
+            </button>
           </div>
         </div>
+
+        {filtersOpen && (
+          <form
+            onSubmit={applyProductFilters}
+            className="grid gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 p-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+              Average rating
+              <input
+                type="number"
+                min="0"
+                max="5"
+                step="0.1"
+                value={productFilterDraft.averageRating}
+                onChange={(event) => setProductFilterDraft((current) => ({ ...current, averageRating: event.target.value }))}
+                placeholder="Any rating"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-[#3976df]"
+              />
+            </label>
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+              Gender
+              <select
+                value={productFilterDraft.gender}
+                onChange={(event) => setProductFilterDraft((current) => ({ ...current, gender: event.target.value }))}
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-[#3976df]"
+              >
+                <option value="">All genders</option>
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+                <option value="BOYS">Boys</option>
+                <option value="GIRLS">Girls</option>
+                <option value="UNISEX">Unisex</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+              Sale status
+              <select
+                value={productFilterDraft.onSale}
+                onChange={(event) => setProductFilterDraft((current) => ({ ...current, onSale: event.target.value }))}
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-[#3976df]"
+              >
+                <option value="">Any status</option>
+                <option value="true">On sale</option>
+                <option value="false">Not on sale</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+              Color
+              <input
+                value={productFilterDraft.color}
+                onChange={(event) => setProductFilterDraft((current) => ({ ...current, color: event.target.value }))}
+                placeholder="Any color"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-[#3976df]"
+              />
+            </label>
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+              Product size
+              <input
+                value={productFilterDraft.productSize}
+                onChange={(event) => setProductFilterDraft((current) => ({ ...current, productSize: event.target.value }))}
+                placeholder="Any size"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-[#3976df]"
+              />
+            </label>
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+              Minimum price
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={productFilterDraft.minPrice}
+                onChange={(event) => setProductFilterDraft((current) => ({ ...current, minPrice: event.target.value }))}
+                placeholder="No minimum"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-[#3976df]"
+              />
+            </label>
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+              Maximum price
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={productFilterDraft.maxPrice}
+                onChange={(event) => setProductFilterDraft((current) => ({ ...current, maxPrice: event.target.value }))}
+                placeholder="No maximum"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-[#3976df]"
+              />
+            </label>
+            <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-4">
+              <button
+                type="submit"
+                className="rounded-xl bg-[#3976df] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#2865c8]"
+              >
+                Apply filters
+              </button>
+              <button
+                type="button"
+                onClick={clearProductFilters}
+                className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100"
+              >
+                Clear filters
+              </button>
+              {filterValidationError && (
+                <p className="text-xs font-medium text-rose-600" role="alert">{filterValidationError}</p>
+              )}
+            </div>
+          </form>
+        )}
 
         {loading && products.length === 0 ? (
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
